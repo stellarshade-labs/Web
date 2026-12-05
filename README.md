@@ -32,8 +32,8 @@ key or by their stealth meta-address; both paths converge on the same transfer.
 ## Getting started
 
 ```bash
-git clone https://github.com/stellarshade-labs/demo.git
-cd demo
+git clone https://github.com/stellarshade-labs/Web.git
+cd Web
 npm install
 cp .env.example .env
 npm run dev
@@ -231,3 +231,7 @@ address back to the recipient's account.
 
 React 18 · TypeScript · Vite 6 · Tailwind CSS 4 · Zustand · React Router ·
 `stellar-shade` · `@stellar/stellar-sdk` · `@stellar/freighter-api` · lucide-react
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
