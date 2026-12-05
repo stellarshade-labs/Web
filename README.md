@@ -61,7 +61,7 @@ VITE_STELLAR_NETWORK=testnet
 VITE_NETWORK_PASSPHRASE=Test SDF Network ; September 2015
 
 # Shade stealth pool contract (Soroban)
-VITE_SHADE_CONTRACT_ID=CDWHNQU2URGJOI6VJU2ZVKRKRMMIKFVXCAMZC45HB6SZKTKGISS7YJ42
+VITE_SHADE_POOL_CONTRACT_ID=CDWHNQU2URGJOI6VJU2ZVKRKRMMIKFVXCAMZC45HB6SZKTKGISS7YJ42
 
 # Shade services
 VITE_RELAYER_URL=https://shaderelayer-production.up.railway.app
@@ -76,6 +76,11 @@ VITE_META_DATA_KEY=shade:meta
 ```
 
 `src/config/network.ts` validates these at startup and fails fast if any are missing.
+
+The pool contract id is the exception to "set it in the environment": production builds
+take `VITE_SHADE_POOL_CONTRACT_ID` from the committed `.env.production`, so switching the
+contract is an ordinary commit. Don't set that variable in the hosting provider; an
+environment value would override the file.
 
 ## Meta-address resolution
 

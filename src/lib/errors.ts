@@ -7,7 +7,7 @@ import { ShadeError } from 'stellar-shade';
  */
 
 const SHADE_MESSAGES: Record<string, string> = {
-  CONTRACT_ID_REQUIRED: 'No stealth pool contract is configured. Check VITE_SHADE_CONTRACT_ID.',
+  CONTRACT_ID_REQUIRED: 'No stealth pool contract is configured. Check VITE_SHADE_POOL_CONTRACT_ID.',
   UNSUPPORTED_NETWORK: 'This network is not supported by the Shade SDK yet.',
   METHOD_REQUIRED: 'No delivery method was selected for this transfer.',
   METHOD_NOT_ENABLED: 'That delivery method is not enabled on this client.',

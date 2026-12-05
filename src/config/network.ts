@@ -32,7 +32,11 @@ export const NETWORK = {
   label: networkName === 'testnet' ? 'Testnet' : 'Mainnet',
   isTestnet: networkName === 'testnet',
   passphrase: required('VITE_NETWORK_PASSPHRASE'),
-  contractId: required('VITE_SHADE_CONTRACT_ID'),
+  // Read from VITE_SHADE_POOL_CONTRACT_ID, whose value is committed in
+  // .env.production (a public contract id, not a secret). The old
+  // VITE_SHADE_CONTRACT_ID name is no longer read: a value set for it in the
+  // hosting provider would otherwise shadow the committed file.
+  contractId: required('VITE_SHADE_POOL_CONTRACT_ID'),
   relayerUrl: required('VITE_RELAYER_URL'),
   indexerUrl: required('VITE_INDEXER_URL'),
   sorobanRpcUrl: required('VITE_SOROBAN_RPC_URL'),
