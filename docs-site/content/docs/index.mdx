@@ -2,7 +2,7 @@
 title: Introduction
 description: "Shade gives every Stellar payment its own fresh, unlinkable stealth address. Publish one public handle; nobody watching the chain can tell those payments are yours."
 ---
-{/* adapted from shade@2f12195 docs/01-introduction.md */}
+{/* adapted from shade@1bbe39f docs/01-introduction.md */}
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
@@ -63,7 +63,7 @@ The pool is a single Soroban contract ([`contracts/registry`](https://github.com
 
 - **People receiving payments** who don't want a public, permanent link between their identity and every incoming transfer: freelancers, donation recipients, anyone publishing a payment handle.
 - **Application developers** who want stealth payments without implementing elliptic-curve math or hand-building Soroban transactions. See the [SDK Reference](/docs/sdk/).
-- **Wallet and tooling builders** who want the primitives only. `@shade/crypto` is pure TypeScript with **zero** `@stellar/stellar-sdk` dependency.
+- **Wallet and tooling builders** who want the primitives only. `@shade/crypto` is pure TypeScript with **zero** `@stellar/stellar-sdk` dependency. It is an internal monorepo package, **not published to npm**: it is bundled into `stellar-shade`, so outside the monorepo use the SDK, or vendor the package from this repo (see [SDK Reference → `@shade/crypto`](/docs/sdk/#shadecrypto)).
 
 ## What's implemented today
 

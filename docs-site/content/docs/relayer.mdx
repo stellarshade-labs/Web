@@ -3,7 +3,7 @@ title: Relayer
 description: "The Shade relayer: fee-bumping, sponsored claims and the credit system. Endpoints, proof-of-control auth, configuration and operational warnings."
 ---
 
-{/* adapted from shade@2f12195 docs/08-relayer.md */}
+{/* adapted from shade@1bbe39f docs/08-relayer.md */}
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
@@ -121,7 +121,7 @@ Credit gating is **on by default on every network**, so an unconfigured deploy c
 
 Fee-spending requests are authenticated by an **ed25519 challenge/response** (not an API key or HMAC):
 
-1. `GET /credit/challenge?account=G...` returns a fresh random 32-byte nonce (120-second TTL, single-use, in-memory).
+1. `GET /credit/challenge?account=G...` returns a fresh random 32-byte nonce (120-second TTL, single-use). With **`REDIS_URL`** set the nonce store is Redis, so single-use holds across every instance; unset, it is in-process memory and therefore single-instance only (see [Durable & multi-instance state](#durable--multi-instance-state)).
 2. The client signs the canonical message with the funding account's key:
 
 ```text
@@ -198,6 +198,7 @@ Client identity comes from the direct IP by default. `X-Forwarded-For` is only t
 | `DATABASE_URL` | — | Postgres URL (pooled, `sslmode=require`) backing the **credit ledger**, durable + shared across instances. Auto-migrates on boot. Set-but-unreachable → exit 1 (never a silent JSON fallback). Unset → JSON-file ledger. |
 | `REDIS_URL` | — | Redis (`rediss://`) URL backing **challenge nonces + rate-limit buckets** shared fleet-wide. Set-but-unreachable → exit 1. Unset → in-memory (single instance). |
 | `PGPOOL_MAX` | `5` | Max Postgres pool connections (free tiers cap low) |
+| `PGSSL` | — | `true` forces TLS even without `sslmode=require` in the URL |
 | `CREDIT_LEDGER_PATH` | `./data/credit-ledger.json` | JSON-ledger file path (dev fallback; used only when `DATABASE_URL` is unset). **Point at a mounted persistent volume**: the default is ephemeral on Railway (see warning below). |
 | `TRUST_PROXY_HOPS` | `0` | Trusted reverse-proxy hops, counted from the right |
 | `TRUST_PROXY` | — | Legacy: `true` → 1 hop |
